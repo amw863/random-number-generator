@@ -1,0 +1,1019 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>随机数生成器 - 在线生成指定长度的随机数字 | 免费工具</title>
+    
+    <!-- SEO Meta Tags -->
+    <meta name="description" content="免费在线随机数生成器，支持自定义长度（1-32位），一键生成随机数字，支持点击复制和定时隐藏功能。安全、快速、易用的随机数字生成工具。">
+    <meta name="keywords" content="随机数生成器,随机数字,在线随机数,数字生成器,随机数工具,生成随机数,随机数字生成">
+    <meta name="author" content="随机数生成器">
+    <meta name="robots" content="index, follow">
+    
+    <!-- Canonical URL -->
+    <link rel="canonical" href="https://yourdomain.com/random-number-generator">
+    
+    <!-- Hreflang for Multilingual SEO -->
+    <link rel="alternate" hreflang="zh-CN" href="https://yourdomain.com/random-number-generator?lang=zh-CN">
+    <link rel="alternate" hreflang="en-US" href="https://yourdomain.com/random-number-generator?lang=en-US">
+    <link rel="alternate" hreflang="x-default" href="https://yourdomain.com/random-number-generator">
+    
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://yourdomain.com/random-number-generator">
+    <meta property="og:title" content="随机数生成器 - 在线生成指定长度的随机数字">
+    <meta property="og:description" content="免费在线随机数生成器，支持自定义长度（1-32位），一键生成随机数字，支持点击复制和定时隐藏功能。">
+    <meta property="og:image" content="https://yourdomain.com/og-image.jpg">
+    <meta property="og:locale" content="zh_CN">
+    <meta property="og:locale:alternate" content="en_US">
+    
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary_large_image">
+    <meta property="twitter:url" content="https://yourdomain.com/random-number-generator">
+    <meta property="twitter:title" content="随机数生成器 - 在线生成指定长度的随机数字">
+    <meta property="twitter:description" content="免费在线随机数生成器，支持自定义长度（1-32位），一键生成随机数字，支持点击复制和定时隐藏功能。">
+    <meta property="twitter:image" content="https://yourdomain.com/og-image.jpg">
+    
+    <!-- GEO / Localization -->
+    <meta name="geo.region" content="CN">
+    <meta name="geo.placename" content="中国">
+    <meta name="geo.position" content="39.9042;116.4074">
+    <meta name="ICBM" content="39.9042, 116.4074">
+    <meta http-equiv="Content-Language" content="zh-CN">
+    
+    <!-- Additional SEO -->
+    <meta name="theme-color" content="#667eea">
+    <meta name="application-name" content="随机数生成器">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="随机数生成器">
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 20px;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        .main-wrapper {
+            display: flex;
+            align-items: flex-start;
+            gap: 0;
+            width: 100%;
+            max-width: 1400px;
+            justify-content: center;
+        }
+
+        body::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(99, 102, 241, 0.1) 0%, transparent 50%);
+            animation: rotate 30s linear infinite;
+        }
+
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .container {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-radius: 24px;
+            box-shadow: 
+                0 25px 50px -12px rgba(0, 0, 0, 0.25),
+                0 0 0 1px rgba(255, 255, 255, 0.1),
+                inset 0 1px 0 rgba(255, 255, 255, 0.6);
+            padding: 48px 40px;
+            text-align: center;
+            max-width: 520px;
+            width: 100%;
+            position: relative;
+            z-index: 1;
+        }
+
+        h1 {
+            color: #1a1a2e;
+            margin-bottom: 36px;
+            font-size: 32px;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .number-display {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            font-size: 48px;
+            font-weight: 700;
+            padding: 36px 24px;
+            border-radius: 16px;
+            margin-bottom: 32px;
+            letter-spacing: 4px;
+            font-family: 'Courier New', monospace;
+            box-shadow: 
+                0 10px 40px rgba(102, 126, 234, 0.4),
+                0 4px 12px rgba(102, 126, 234, 0.3),
+                inset 0 1px 0 rgba(255, 255, 255, 0.2);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+            word-break: break-all;
+            line-height: 1.4;
+            min-height: 120px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            user-select: none;
+        }
+
+        .number-display:hover {
+            transform: translateY(-2px);
+            box-shadow: 
+                0 15px 50px rgba(102, 126, 234, 0.5),
+                0 8px 20px rgba(102, 126, 234, 0.4),
+                inset 0 1px 0 rgba(255, 255, 255, 0.2);
+        }
+
+        .number-display:active {
+            transform: translateY(0);
+        }
+
+        .copy-hint {
+            position: absolute;
+            bottom: 8px;
+            right: 12px;
+            font-size: 12px;
+            color: rgba(255, 255, 255, 0.7);
+            font-weight: 500;
+            pointer-events: none;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .number-display:hover .copy-hint {
+            opacity: 1;
+        }
+
+        .copy-success {
+            position: fixed;
+            top: 20px;
+            left: 50%;
+            transform: translateX(-50%) translateY(-20px);
+            background: #48bb78;
+            color: white;
+            padding: 12px 24px;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 600;
+            box-shadow: 0 4px 12px rgba(72, 187, 120, 0.4);
+            opacity: 0;
+            transition: all 0.3s ease;
+            z-index: 1000;
+        }
+
+        .copy-success.show {
+            opacity: 1;
+            transform: translateX(-50%) translateY(0);
+        }
+
+        .number-display::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            animation: shimmer 3s infinite;
+        }
+
+        @keyframes shimmer {
+            0% { left: -100%; }
+            100% { left: 100%; }
+        }
+
+        .number-display.hidden {
+            opacity: 0;
+            transform: scale(0.85) translateY(20px);
+            filter: blur(10px);
+        }
+
+        .number-display.visible {
+            opacity: 1;
+            transform: scale(1) translateY(0);
+            filter: blur(0);
+        }
+
+        .control-group {
+            margin-bottom: 24px;
+        }
+
+        .control-group label {
+            display: block;
+            color: #4a5568;
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 10px;
+            letter-spacing: 0.5px;
+        }
+
+        select, input {
+            padding: 14px 18px;
+            border: 2px solid #e2e8f0;
+            border-radius: 12px;
+            font-size: 16px;
+            width: 100%;
+            max-width: 220px;
+            outline: none;
+            transition: all 0.3s ease;
+            background: white;
+            color: #1a1a2e;
+            font-weight: 500;
+        }
+
+        select:hover, input:hover {
+            border-color: #cbd5e0;
+        }
+
+        select:focus, input:focus {
+            border-color: #667eea;
+            box-shadow: 0 0 0 4px rgba(102, 126, 234, 0.1);
+        }
+
+        .button-group {
+            display: flex;
+            gap: 12px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        button {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 16px 36px;
+            font-size: 16px;
+            font-weight: 600;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 
+                0 4px 14px rgba(102, 126, 234, 0.4),
+                0 2px 6px rgba(102, 126, 234, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+
+        button::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.3);
+            transform: translate(-50%, -50%);
+            transition: width 0.6s, height 0.6s;
+        }
+
+        button:hover::before {
+            width: 300px;
+            height: 300px;
+        }
+
+        button:hover {
+            transform: translateY(-3px);
+            box-shadow: 
+                0 8px 25px rgba(102, 126, 234, 0.5),
+                0 4px 10px rgba(102, 126, 234, 0.4);
+        }
+
+        button:active {
+            transform: translateY(-1px);
+        }
+
+        button.secondary {
+            background: linear-gradient(135deg, #f7fafc 0%, #edf2f7 100%);
+            color: #4a5568;
+            box-shadow: 
+                0 4px 14px rgba(0, 0, 0, 0.08),
+                0 2px 6px rgba(0, 0, 0, 0.05);
+        }
+
+        button.secondary:hover {
+            background: linear-gradient(135deg, #edf2f7 0%, #e2e8f0 100%);
+            box-shadow: 
+                0 8px 25px rgba(0, 0, 0, 0.12),
+                0 4px 10px rgba(0, 0, 0, 0.08);
+        }
+
+        .timer-setting {
+            display: none;
+            margin-top: 28px;
+            padding: 24px;
+            background: linear-gradient(135deg, #f7fafc 0%, #edf2f7 100%);
+            border-radius: 16px;
+            animation: slideDown 0.3s ease-out;
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .timer-setting.active {
+            display: block;
+        }
+
+        .timer-info {
+            color: #718096;
+            font-size: 13px;
+            margin-top: 8px;
+            font-weight: 500;
+        }
+
+        /* Hide all ad spaces */
+        .ad-container,
+        .ad-sidebar {
+            display: none !important;
+        }
+
+        @media (max-width: 480px) {
+            .container {
+                padding: 32px 24px;
+            }
+
+            h1 {
+                font-size: 26px;
+            }
+
+            .number-display {
+                font-size: 28px;
+                padding: 28px 20px;
+                letter-spacing: 2px;
+                min-height: 100px;
+            }
+
+            button {
+                padding: 14px 28px;
+                font-size: 14px;
+            }
+        }
+
+        .number-display.long-number {
+            font-size: 32px;
+            letter-spacing: 2px;
+        }
+
+        .number-display.very-long-number {
+            font-size: 24px;
+            letter-spacing: 1px;
+        }
+
+        .number-display.extra-long-number {
+            font-size: 18px;
+            letter-spacing: 0.5px;
+        }
+
+        .contact-section {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            z-index: 999;
+            padding: 15px 25px;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 50px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+            transition: all 0.3s ease;
+        }
+
+        .contact-section:hover {
+            background: rgba(255, 255, 255, 0.15);
+            transform: translateY(-2px);
+        }
+
+        .contact-content {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .contact-content p {
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 13px;
+            font-weight: 600;
+            margin: 0;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .contact-link {
+            color: rgba(255, 255, 255, 0.9);
+            font-size: 14px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            padding: 6px 16px;
+            border-radius: 20px;
+            background: rgba(102, 126, 234, 0.3);
+        }
+
+        .contact-link:hover {
+            color: white;
+            background: rgba(102, 126, 234, 0.5);
+            text-decoration: none;
+        }
+
+        @media (max-width: 480px) {
+            .contact-section {
+                bottom: 15px;
+                right: 15px;
+                padding: 12px 20px;
+            }
+
+            .contact-content p {
+                font-size: 12px;
+            }
+
+            .contact-link {
+                font-size: 13px;
+                padding: 5px 12px;
+            }
+        }
+
+        .ad-container {
+            width: 100%;
+            max-width: 728px;
+            margin: 20px 0;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px dashed rgba(255, 255, 255, 0.2);
+            border-radius: 12px;
+            padding: 20px;
+            text-align: center;
+            color: rgba(255, 255, 255, 0.5);
+            font-size: 14px;
+            min-height: 90px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .ad-container.top {
+            margin-top: 0;
+            margin-bottom: 30px;
+        }
+
+        .ad-container.bottom {
+            margin-top: 30px;
+            margin-bottom: 0;
+        }
+
+        .ad-placeholder {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .ad-placeholder span {
+            font-size: 12px;
+            opacity: 0.7;
+        }
+
+        .ad-sidebar {
+            width: 160px;
+            flex-shrink: 0;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px dashed rgba(255, 255, 255, 0.2);
+            border-radius: 12px;
+            padding: 20px;
+            text-align: center;
+            color: rgba(255, 255, 255, 0.5);
+            font-size: 14px;
+            min-height: 600px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: sticky;
+            top: 20px;
+        }
+
+        .ad-sidebar.left {
+            display: flex;
+        }
+
+        .ad-sidebar.right {
+            display: flex;
+        }
+
+        .ad-sidebar-content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 12px;
+            writing-mode: vertical-rl;
+            text-orientation: mixed;
+        }
+
+        @media (max-width: 1200px) {
+            .ad-sidebar {
+                display: none;
+            }
+        }
+
+        .lang-switch {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 1000;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 50px;
+            padding: 6px;
+            box-shadow: 
+                0 8px 32px rgba(0, 0, 0, 0.2),
+                0 2px 8px rgba(0, 0, 0, 0.1),
+                inset 0 1px 0 rgba(255, 255, 255, 0.2);
+            display: flex;
+            gap: 4px;
+            overflow: hidden;
+        }
+
+        .lang-slider {
+            position: absolute;
+            top: 6px;
+            left: 6px;
+            width: calc(50% - 4px);
+            height: calc(100% - 12px);
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 40px;
+            transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 
+                0 4px 15px rgba(102, 126, 234, 0.4),
+                0 2px 6px rgba(102, 126, 234, 0.3);
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        .lang-switch[data-lang="en-US"] .lang-slider {
+            transform: translateX(calc(100% + 8px));
+        }
+
+        .lang-btn {
+            padding: 10px 20px;
+            border: none;
+            background: transparent !important;
+            border-radius: 40px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 600;
+            color: rgba(255, 255, 255, 0.7);
+            transition: color 0.3s ease;
+            position: relative;
+            z-index: 1;
+            letter-spacing: 0.5px;
+            min-width: 80px;
+            text-align: center;
+        }
+
+        .lang-btn:hover {
+            color: white;
+        }
+
+        .lang-btn.active {
+            color: white;
+        }
+
+        @media (max-width: 480px) {
+            .lang-switch {
+                top: 15px;
+                right: 15px;
+                padding: 5px;
+            }
+
+            .lang-btn {
+                padding: 8px 16px;
+                font-size: 13px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Structured Data for SEO -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "随机数生成器",
+        "description": "免费在线随机数生成器，支持自定义长度（1-32位），一键生成随机数字，支持点击复制和定时隐藏功能。",
+        "url": "https://yourdomain.com/random-number-generator",
+        "applicationCategory": "UtilityApplication",
+        "operatingSystem": "Any",
+        "offers": {
+            "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "CNY"
+        },
+        "featureList": [
+            "自定义长度随机数生成",
+            "一键复制功能",
+            "定时隐藏功能",
+            "自动隐藏模式"
+        ],
+        "inLanguage": "zh-CN",
+        "author": {
+            "@type": "Organization",
+            "name": "随机数生成器"
+        },
+        "geo": {
+            "@type": "Place",
+            "name": "中国",
+            "address": {
+                "@type": "PostalAddress",
+                "addressCountry": "CN"
+            }
+        }
+    }
+    </script>
+        
+        <!-- Language Switch -->
+        <div class="lang-switch" id="langSwitch" data-lang="zh-CN">
+            <div class="lang-slider"></div>
+            <button class="lang-btn active" onclick="switchLanguage('zh-CN')" data-lang="zh-CN">中文</button>
+            <button class="lang-btn" onclick="switchLanguage('en-US')" data-lang="en-US">English</button>
+        </div>
+    
+        <!-- Header with semantic tags -->
+    <header>
+        <div class="ad-container top">
+                    <div class="ad-placeholder">
+                        <div>广告位 (728x90)</div>
+                        <span>Ad Space</span>
+                    </div>
+                </div>
+            </header>
+            
+            <main class="main-wrapper">
+                <aside class="ad-sidebar left">
+                    <div class="ad-sidebar-content">
+                        <div>侧边广告位</div>
+                        <span>(160x600)</span>
+                    </div>
+                </aside>
+                
+                <article class="container">
+                    <header>
+                        <h1 data-i18n="title">随机数生成器</h1>
+                    </header>
+                    
+                    <div class="number-display visible" id="randomNumber" onclick="copyToClipboard()">000000<span class="copy-hint" data-i18n="clickToCopy">点击复制</span></div>
+                    <div class="copy-success" id="copySuccess" data-i18n="copied">已复制到剪贴板！</div>
+
+                    <div class="control-group">
+                        <label for="lengthInput" data-i18n="lengthLabel">随机数长度（1-32位）</label>
+                        <input type="number" id="lengthInput" value="6" min="1" max="32" onchange="generateRandomNumber()">
+                    </div>
+
+                    <div class="button-group">
+                        <button onclick="generateRandomNumber()" data-i18n="generateBtn">生成随机数</button>
+                        <button class="secondary" onclick="toggleTimer()" data-i18n="timerBtn">定时隐藏</button>
+                    </div>
+
+                    <div class="timer-setting" id="timerSetting">
+                        <div class="control-group">
+                            <label for="timerInput" data-i18n="hideTimeLabel">隐藏时间（秒）</label>
+                            <input type="number" id="timerInput" value="5" min="1" max="60">
+                        </div>
+                        <div class="control-group" style="margin-top: 16px;">
+                            <label style="display: flex; align-items: center; cursor: pointer; justify-content: center; gap: 8px;">
+                                <input type="checkbox" id="autoHideToggle" onchange="toggleAutoHide()" style="width: auto; max-width: auto; margin: 0;">
+                                <span data-i18n="autoHideLabel">每次生成后自动隐藏</span>
+                            </label>
+                        </div>
+                        <div class="button-group" style="margin-top: 20px;">
+                            <button onclick="startTimer()" data-i18n="startTimerBtn">开始计时</button>
+                            <button class="secondary" onclick="showNumber()" data-i18n="showBtn">立即显示</button>
+                        </div>
+                    </div>
+                </article>
+
+        <aside class="ad-sidebar right">
+            <div class="ad-sidebar-content">
+                <div>侧边广告位</div>
+                <span>(160x600)</span>
+            </div>
+        </aside>
+    </main>
+
+    <footer class="ad-container bottom">
+        <div class="ad-placeholder">
+            <div>广告位 (728x90)</div>
+            <span>Ad Space</span>
+        </div>
+    </footer>
+
+    <div class="contact-section">
+        <div class="contact-content">
+            <p data-i18n="contactUs">联系我们</p>
+            <a href="mailto:contact@example.com" class="contact-link">contact@example.com</a>
+        </div>
+    </div>
+
+    <script>
+        // Language translations
+        const translations = {
+            'zh-CN': {
+                title: '随机数生成器',
+                clickToCopy: '点击复制',
+                copied: '已复制到剪贴板！',
+                lengthLabel: '随机数长度（1-32位）',
+                generateBtn: '生成随机数',
+                timerBtn: '定时隐藏',
+                hideTimeLabel: '隐藏时间（秒）',
+                autoHideLabel: '每次生成后自动隐藏',
+                startTimerBtn: '开始计时',
+                showBtn: '立即显示',
+                contactUs: '联系我们',
+                // SEO Meta
+                pageTitle: '随机数生成器 - 在线生成指定长度的随机数字 | 免费工具',
+                description: '免费在线随机数生成器，支持自定义长度（1-32位），一键生成随机数字，支持点击复制和定时隐藏功能。安全、快速、易用的随机数字生成工具。',
+                keywords: '随机数生成器,随机数字,在线随机数,数字生成器,随机数工具,生成随机数,随机数字生成',
+                ogTitle: '随机数生成器 - 在线生成指定长度的随机数字',
+                ogDescription: '免费在线随机数生成器，支持自定义长度（1-32位），一键生成随机数字，支持点击复制和定时隐藏功能。',
+                // GEO
+                geoRegion: 'CN',
+                geoPlacename: '中国',
+                ogLocale: 'zh_CN'
+            },
+            'en-US': {
+                title: 'Random Number Generator',
+                clickToCopy: 'Click to copy',
+                copied: 'Copied to clipboard!',
+                lengthLabel: 'Number Length (1-32 digits)',
+                generateBtn: 'Generate',
+                timerBtn: 'Auto Hide',
+                hideTimeLabel: 'Hide Time (seconds)',
+                autoHideLabel: 'Auto hide after each generation',
+                startTimerBtn: 'Start Timer',
+                showBtn: 'Show Now',
+                contactUs: 'Contact Us',
+                // SEO Meta
+                pageTitle: 'Random Number Generator - Generate Custom Length Random Numbers | Free Tool',
+                description: 'Free online random number generator supporting custom length (1-32 digits). Generate random numbers with one click, featuring copy to clipboard and auto-hide functionality. Safe, fast, and easy to use.',
+                keywords: 'random number generator, random numbers, online random number, number generator, random number tool, generate random numbers',
+                ogTitle: 'Random Number Generator - Generate Custom Length Random Numbers',
+                ogDescription: 'Free online random number generator supporting custom length (1-32 digits). Generate random numbers with one click, featuring copy to clipboard and auto-hide functionality.',
+                // GEO
+                geoRegion: 'US',
+                geoPlacename: 'United States',
+                ogLocale: 'en_US'
+            }
+        };
+
+        let currentLanguage = 'zh-CN';
+
+        function switchLanguage(lang) {
+            currentLanguage = lang;
+            const t = translations[lang];
+            
+            // Update language switch container data attribute for slider
+            document.getElementById('langSwitch').dataset.lang = lang;
+            
+            // Update language buttons
+            document.querySelectorAll('.lang-btn').forEach(btn => {
+                btn.classList.toggle('active', btn.dataset.lang === lang);
+            });
+            
+            // Update slider width to match button width
+            const activeBtn = document.querySelector(`.lang-btn[data-lang="${lang}"]`);
+            const slider = document.querySelector('.lang-slider');
+            if (activeBtn && slider) {
+                slider.style.width = activeBtn.offsetWidth + 'px';
+                slider.style.transform = `translateX(${activeBtn.offsetLeft - 6}px)`;
+            }
+            
+            // Update all translatable elements
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const key = el.dataset.i18n;
+                if (t && t[key]) {
+                    el.textContent = t[key];
+                }
+            });
+            
+            // Update copy hint in number display
+            const copyHint = document.querySelector('.copy-hint');
+            if (copyHint) {
+                copyHint.textContent = t.clickToCopy;
+            }
+            
+            // Update HTML lang attribute
+            document.documentElement.lang = lang;
+            
+            // Update SEO Meta Tags
+            document.title = t.pageTitle;
+            document.querySelector('meta[name="description"]').content = t.description;
+            document.querySelector('meta[name="keywords"]').content = t.keywords;
+            document.querySelector('meta[property="og:title"]').content = t.ogTitle;
+            document.querySelector('meta[property="og:description"]').content = t.ogDescription;
+            document.querySelector('meta[property="og:locale"]').content = t.ogLocale;
+            document.querySelector('meta[name="geo.region"]').content = t.geoRegion;
+            document.querySelector('meta[name="geo.placename"]').content = t.geoPlacename;
+            
+            // Update URL with language parameter (without reloading)
+            const url = new URL(window.location);
+            url.searchParams.set('lang', lang);
+            window.history.replaceState({}, '', url);
+        }
+
+        let timerInterval = null;
+        let isTimerActive = false;
+        let autoHideTimer = false;
+        let autoHideSeconds = 5;
+
+        function copyToClipboard() {
+            const display = document.getElementById('randomNumber');
+            const text = display.textContent.replace(translations[currentLanguage].clickToCopy, '').trim();
+            
+            navigator.clipboard.writeText(text).then(() => {
+                const copySuccess = document.getElementById('copySuccess');
+                copySuccess.classList.add('show');
+                
+                setTimeout(() => {
+                    copySuccess.classList.remove('show');
+                }, 2000);
+            }).catch(err => {
+                console.error('复制失败:', err);
+                alert('复制失败，请手动复制');
+            });
+        }
+
+        function generateRandomNumber() {
+            const lengthInput = document.getElementById('lengthInput');
+            let length = parseInt(lengthInput.value);
+            
+            if (isNaN(length) || length < 1) {
+                length = 1;
+                lengthInput.value = 1;
+            } else if (length > 32) {
+                length = 32;
+                lengthInput.value = 32;
+            }
+            
+            // 使用更可靠的方法生成指定长度的随机数
+            let result = '';
+            for (let i = 0; i < length; i++) {
+                if (i === 0) {
+                    // 第一位不能为0
+                    result += Math.floor(Math.random() * 9) + 1;
+                } else {
+                    result += Math.floor(Math.random() * 10);
+                }
+            }
+            
+            const display = document.getElementById('randomNumber');
+            display.innerHTML = result + '<span class="copy-hint">点击复制</span>';
+            display.classList.remove('hidden');
+            display.classList.add('visible');
+            
+            // 根据数字长度调整显示样式
+            display.classList.remove('long-number', 'very-long-number', 'extra-long-number');
+            if (length >= 20) {
+                display.classList.add('extra-long-number');
+            } else if (length >= 14) {
+                display.classList.add('very-long-number');
+            } else if (length >= 10) {
+                display.classList.add('long-number');
+            }
+            
+            // 清除之前的定时器
+            if (timerInterval) {
+                clearTimeout(timerInterval);
+                timerInterval = null;
+                isTimerActive = false;
+            }
+            
+            // 如果开启了自动隐藏，自动开始计时
+            if (autoHideTimer) {
+                startTimer(autoHideSeconds);
+            }
+        }
+
+        function toggleTimer() {
+            const timerSetting = document.getElementById('timerSetting');
+            timerSetting.classList.toggle('active');
+        }
+
+        function startTimer(seconds) {
+            const timerSeconds = seconds || parseInt(document.getElementById('timerInput').value);
+            
+            if (isNaN(timerSeconds) || timerSeconds < 1) {
+                alert('请输入有效的秒数（大于0）');
+                return;
+            }
+
+            if (timerInterval) {
+                clearTimeout(timerInterval);
+            }
+
+            isTimerActive = true;
+            const display = document.getElementById('randomNumber');
+            
+            timerInterval = setTimeout(() => {
+                display.classList.remove('visible');
+                display.classList.add('hidden');
+                isTimerActive = false;
+                timerInterval = null;
+            }, timerSeconds * 1000);
+        }
+
+        function showNumber() {
+            const display = document.getElementById('randomNumber');
+            display.classList.remove('hidden');
+            display.classList.add('visible');
+            
+            if (timerInterval) {
+                clearTimeout(timerInterval);
+                timerInterval = null;
+                isTimerActive = false;
+            }
+            
+            // 如果开启了自动隐藏，重新开始计时
+            if (autoHideTimer) {
+                startTimer(autoHideSeconds);
+            }
+        }
+
+        function toggleAutoHide() {
+            const toggle = document.getElementById('autoHideToggle');
+            autoHideTimer = toggle.checked;
+            
+            if (autoHideTimer) {
+                autoHideSeconds = parseInt(document.getElementById('timerInput').value);
+                if (isNaN(autoHideSeconds) || autoHideSeconds < 1) {
+                    autoHideSeconds = 5;
+                    document.getElementById('timerInput').value = 5;
+                }
+            }
+        }
+
+        window.onload = function() {
+            // Check URL parameter for language
+            const urlParams = new URLSearchParams(window.location.search);
+            const langParam = urlParams.get('lang');
+            if (langParam && translations[langParam]) {
+                switchLanguage(langParam);
+            } else {
+                // Initialize slider position for default language
+                const activeBtn = document.querySelector('.lang-btn.active');
+                const slider = document.querySelector('.lang-slider');
+                if (activeBtn && slider) {
+                    slider.style.width = activeBtn.offsetWidth + 'px';
+                    slider.style.transform = `translateX(${activeBtn.offsetLeft - 6}px)`;
+                }
+            }
+            
+            generateRandomNumber();
+        };
+    </script>
+</body>
+</html>
